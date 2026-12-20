@@ -70,6 +70,8 @@ jobs:
   deploy:
     needs: build
     uses: ./.github/workflows/resuable.yaml
+    with:
+      artifact-name: dist-file
   report:
     needs: [lint, deploy]
     if: failure()
