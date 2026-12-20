@@ -1,0 +1,9 @@
+name: Resusable Workflow
+on: workflow_call
+
+jobs:
+    depoy_sth:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Output Information
+              run: echo "Deploying and Uploading - Reused workflow."
