@@ -72,6 +72,12 @@ jobs:
     uses: ./.github/workflows/resuable.yaml
     with:
       artifact-name: dist-files
+  print-deployed-result:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print Deploy Output
+        run: echo ${{needs.deploy.outputs.result}}
   report:
     needs: [lint, deploy]
     if: failure()

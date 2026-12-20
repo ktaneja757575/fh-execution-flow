@@ -7,8 +7,14 @@ on:
             required: false
             default: dist
             type: string
+    outputs:
+        result:
+            description: The result of the workflow call
+            value: ${{jobs.depoy_sth.outputs.outcome}}
 jobs:
     depoy_sth:
+        outputs:
+            outcome: ${{steps.set-result-id.outputs.step-result}}
         runs-on: ubuntu-latest
         steps:
             - name: Get code
@@ -19,3 +25,6 @@ jobs:
               run: ls
             - name: Output Information
               run: echo "Deploying and Uploading - Reused workflow."
+            - name: Set Result Output
+              id: set-result-id
+              run: echo "::set-output name=step-result::success"
