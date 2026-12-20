@@ -1,4 +1,4 @@
-name: This is using Reusable
+name: This is using Reusable 2
 on:
   push:
     branches:
@@ -69,7 +69,7 @@ jobs:
           path: dist
   deploy:
     needs: build
-    uses: ./.github/workflows/reusable.yaml
+    uses: ./.github/workflows/resuable.yaml
   report:
     needs: [lint, deploy]
     if: failure()
